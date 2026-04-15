@@ -28,7 +28,7 @@ module Wrapper (
     input clk_100mhz,
     input BTNU, 
     input [15:0] SW,
-    output reg [15:0] LED);
+    output reg [15:0] LED, output servo1);
     wire clock, reset;
     assign reset = BTNU; 
 	wire rwe, mwe;
@@ -36,30 +36,20 @@ module Wrapper (
 	wire[31:0] instAddr, instData, 
 		rData, regA, regB,
 		memAddr, memDataIn, memDataOut, data;
-    reg [15:0] SW_Q, SW_M;  
+    reg [15:0] SW_Q, SW_M; 
     
     clk_wiz_0 pll (.clk_out1(clock),.reset(reset),.locked(),.clk_in1(clk_100mhz));
     
-    wire io_read, io_write;
+    reg [9:0] duty_cycle;
+    always @(posedge clock) begin
+        if(memAddr == 32'd4096 && mwe)
+            duty_cycle <= memDataIn[9:0];
+    end
     
-    assign io_read = (memAddr == 32'd4096) ? 1'b1: 1'b0;
-    assign io_write = (memAddr == 32'd4097) ? 1'b1: 1'b0;
-     always @(negedge clock) begin
-           SW_M <= SW;
-           SW_Q <= SW_M; 
-       end
-       
-       always @(posedge clock) begin
-           if (io_write == 1'b1) begin
-               LED <= memDataIn[15:0];
-           end else begin
-               LED <= LED;
-           end
-       end
-    assign q_dmem = (io_read == 1'b1) ? SW_Q : memDataOut;
+    PWMSerializer #(.PERIOD_WIDTH_NS(20000000), .SYS_FREQ_MHZ(25)) ServoSerializer(clock,1'b0,duty_cycle,servo1);
 
 	// ADD YOUR MEMORY FILE HERE
-	localparam INSTR_FILE = "timing";
+	localparam INSTR_FILE = "servo";
 	
 	// Main Processing Unit
 	processor CPU(.clock(clock), .reset(reset), 

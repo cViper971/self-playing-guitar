@@ -70,6 +70,9 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param chipscope.maxJobs 3
+set_param xicom.use_bs_reader 1
+set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -86,8 +89,12 @@ set_property ip_output_repo c:/Users/vac23/Documents/final_project-vivado/final_
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_mem {{C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/Vivado Timing files/timing.mem}}
+read_mem {
+  {C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/Vivado Timing files/timing.mem}
+  C:/Users/vac23/Documents/final_project-vivado/assembly/servo.mem
+}
 read_verilog -library xil_defaultlib {
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/lab9_kit/PWMSerializer.v
   C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/RAM.v
   C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/ROM.v
   C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/alu.v
