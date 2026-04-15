@@ -9,3 +9,4 @@
 # Log file: C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.runs/synth_1/Wrapper.vds
 # Journal file: C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.runs/synth_1\vivado.jou
 #-----------------------------------------------------------
+source Wrapper.tcl -notrace
