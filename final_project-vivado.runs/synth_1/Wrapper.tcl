@@ -70,8 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 3
-set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -90,26 +88,26 @@ OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_mem {{C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/Vivado Timing files/timing.mem}}
 read_verilog -library xil_defaultlib {
-  C:/Users/vac23/Documents/final-project/cpu/RAM.v
-  C:/Users/vac23/Documents/final-project/cpu/ROM.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/alu.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/cla.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/cla_8b.v
-  C:/Users/vac23/Documents/final-project/cpu/regfile/dffe_ref.v
-  C:/Users/vac23/Documents/final-project/cpu/multdiv/div.v
-  C:/Users/vac23/Documents/final-project/cpu/multdiv/mult.v
-  C:/Users/vac23/Documents/final-project/cpu/multdiv/multdiv.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/mux.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/my_and.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/my_or.v
-  C:/Users/vac23/Documents/final-project/cpu/processor.v
-  C:/Users/vac23/Documents/final-project/cpu/regfile/regfile.v
-  C:/Users/vac23/Documents/final-project/cpu/regfile/register.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/sll.v
-  C:/Users/vac23/Documents/final-project/cpu/alu/sra.v
-  C:/Users/vac23/Documents/final-project/cpu/Wrapper.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/RAM.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/ROM.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/alu.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/cla.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/cla_8b.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/regfile/dffe_ref.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/div.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/mult.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/multdiv.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/mux.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/my_and.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/my_or.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/processor.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/regfile/regfile.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/regfile/register.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/sll.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/sra.v
+  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/Wrapper.v
 }
-read_ip -quiet c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
+read_ip -quiet C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
 set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_board.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_ooc.xdc]
