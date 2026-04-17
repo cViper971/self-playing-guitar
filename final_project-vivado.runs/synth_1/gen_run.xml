@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1776269307">
   <File Type="PA-TCL" Name="Wrapper.tcl"/>
-  <File Type="RDS-PROPCONSTRS" Name="Wrapper_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="Wrapper_reports.tcl"/>
   <File Type="RDS-RDS" Name="Wrapper.vds"/>
   <File Type="RDS-UTIL" Name="Wrapper_utilization_synth.rpt"/>
   <File Type="RDS-UTIL-PB" Name="Wrapper_utilization_synth.pb"/>
   <File Type="RDS-DCP" Name="Wrapper.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="Wrapper_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="Wrapper_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/imports/lab9_kit/PWMSerializer.v">
@@ -22,7 +19,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/RAM.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/RAM.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/RAM.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -31,7 +28,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/ROM.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/ROM.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/ROM.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -40,7 +37,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/alu.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/alu.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/alu.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -49,7 +46,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/cla.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/cla.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/cla.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -58,7 +55,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/cla_8b.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/cla_8b.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/cla_8b.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -67,7 +64,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/regfile/dffe_ref.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/regfile/dffe_ref.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/regfile/dffe_ref.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -76,7 +73,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/multdiv/div.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/multdiv/div.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/multdiv/div.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -85,7 +82,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/multdiv/mult.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/multdiv/mult.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/multdiv/mult.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -94,7 +91,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/multdiv/multdiv.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/multdiv/multdiv.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/multdiv/multdiv.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -103,7 +100,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/mux.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/mux.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/mux.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -112,7 +109,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/my_and.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/my_and.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/my_and.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -121,7 +118,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/my_or.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/my_or.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/my_or.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -130,7 +127,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/processor.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/processor.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/processor.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -139,7 +136,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/regfile/regfile.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/regfile/regfile.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/regfile/regfile.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -148,7 +145,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/regfile/register.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/regfile/register.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/regfile/register.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -157,7 +154,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/sll.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/sll.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/sll.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -166,7 +163,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/sra.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/sra.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/sra.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -175,7 +172,7 @@
     </File>
     <File Path="$PSRCDIR/sources_1/imports/cpu/Wrapper.v">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/Wrapper.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/Wrapper.v"/>
         <Attr Name="ImportTime" Val="1775606106"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -185,7 +182,7 @@
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/alu_tb.v">
       <FileInfo>
         <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/alu_tb.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/alu_tb.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -195,7 +192,7 @@
     <File Path="$PSRCDIR/sources_1/imports/cpu/alu/my_not.v">
       <FileInfo>
         <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/alu/my_not.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/alu/my_not.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -205,7 +202,7 @@
     <File Path="$PSRCDIR/sources_1/imports/cpu/regfile/regfile_tb.v">
       <FileInfo>
         <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/regfile/regfile_tb.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/regfile/regfile_tb.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -215,7 +212,7 @@
     <File Path="$PSRCDIR/sources_1/imports/cpu/multdiv/multdiv_tb.v">
       <FileInfo>
         <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="ImportPath" Val="$PPRDIR/../final-project/cpu/multdiv/multdiv_tb.v"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/cpu/multdiv/multdiv_tb.v"/>
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -253,8 +250,10 @@
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
     <Filter Type="Constrs"/>
-    <File Path="$PPRDIR/../../Downloads/lab9_kit/constraints.xdc">
+    <File Path="$PSRCDIR/constrs_1/imports/lab9_kit/constraints.xdc">
       <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../Downloads/lab9_kit/constraints.xdc"/>
+        <Attr Name="ImportTime" Val="1776445690"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
       </FileInfo>
