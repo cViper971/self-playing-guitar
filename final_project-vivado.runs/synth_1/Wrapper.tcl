@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.runs/synth_1/Wrapper.tcl"
+  variable script "C:/Users/vac23/Documents/final-project/final_project-vivado.runs/synth_1/Wrapper.tcl"
   variable category "vivado_synth"
 }
 
@@ -71,8 +71,6 @@ proc create_report { reportName command } {
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 3
-set_param xicom.use_bs_reader 1
-set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -80,44 +78,45 @@ set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.cache/wt [current_project]
-set_property parent.project_path C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.xpr [current_project]
+set_property webtalk.parent_dir C:/Users/vac23/Documents/final-project/final_project-vivado.cache/wt [current_project]
+set_property parent.project_path C:/Users/vac23/Documents/final-project/final_project-vivado.xpr [current_project]
 set_property XPM_LIBRARIES XPM_CDC [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
-set_property ip_output_repo c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.cache/ip [current_project]
+set_property ip_output_repo c:/Users/vac23/Documents/final-project/final_project-vivado.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_mem {
-  {C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/Vivado Timing files/timing.mem}
-  C:/Users/vac23/Documents/final_project-vivado/assembly/servo.mem
+  {C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/Vivado Timing files/timing.mem}
+  C:/Users/vac23/Documents/final-project/assembly/servo.mem
+  C:/Users/vac23/Documents/final-project/songs/song.mem
 }
 read_verilog -library xil_defaultlib {
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/lab9_kit/PWMSerializer.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/RAM.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/ROM.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/alu.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/cla.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/cla_8b.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/regfile/dffe_ref.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/div.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/mult.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/multdiv.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/mux.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/my_and.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/my_or.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/processor.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/regfile/regfile.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/regfile/register.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/sll.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/alu/sra.v
-  C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/imports/cpu/Wrapper.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/lab9_kit/PWMSerializer.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/RAM.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/ROM.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/alu.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/cla.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/cla_8b.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/regfile/dffe_ref.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/div.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/mult.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/multdiv/multdiv.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/mux.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/my_and.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/my_or.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/processor.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/regfile/regfile.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/regfile/register.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/sll.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/alu/sra.v
+  C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/cpu/Wrapper.v
 }
-read_ip -quiet C:/Users/vac23/Documents/final_project-vivado/final_project-vivado.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
-set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final_project-vivado/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_ooc.xdc]
+read_ip -quiet C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
+set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final-project/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_board.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final-project/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/vac23/Documents/final-project/final_project-vivado.gen/sources_1/ip/clk_wiz_0/clk_wiz_0_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -128,8 +127,8 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc C:/Users/vac23/Downloads/lab9_kit/constraints.xdc
-set_property used_in_implementation false [get_files C:/Users/vac23/Downloads/lab9_kit/constraints.xdc]
+read_xdc C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/constrs_1/imports/Downloads/Nexys-A7-100T-Master.xdc
+set_property used_in_implementation false [get_files C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/constrs_1/imports/Downloads/Nexys-A7-100T-Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
 close [open __synthesis_is_running__ w]
