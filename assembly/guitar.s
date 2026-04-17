@@ -1,13 +1,19 @@
     addi $s0, $0, 0
     addi $s1, $0, 4096
-    addi $s3, $0, 0x46
-    addi $s4, $0, 0x50
+    addi $s3, $0, 70        # 'F'
+    addi $s4, $0, 80        # 'P'
 
 read_note:
     lw   $t0, 0($s0)
-    beq  $t0, $0,  done
-    beq  $t0, $s3, play_F
-    beq  $t0, $s4, play_P
+    bne  $t0, $0,  not_done
+    j    done
+not_done:
+    bne  $t0, $s3, not_F
+    j    play_F
+not_F:
+    bne  $t0, $s4, not_P
+    j    play_P
+not_P:
     addi $s0, $s0, 1
     j    read_note
 
@@ -35,15 +41,17 @@ done:
 
 parse_duration:
     addi $v0, $0, 0
-    addi $s0, $s0, 1
-    addi $t2, $0, 0x0a
+    addi $s0, $s0, 1        # skip space
+    addi $t2, $0, 10        # '\n'
+    addi $t5, $0, 48        # '0'
 pd_loop:
     lw   $t1, 0($s0)
-    beq  $t1, $t2, pd_done
+    bne  $t1, $t2, pd_digit
+    j    pd_done
+pd_digit:
     sll  $t3, $v0, 3
     sll  $t4, $v0, 1
     add  $v0, $t3, $t4
-    addi $t5, $0, 0x30
     sub  $t1, $t1, $t5
     add  $v0, $v0, $t1
     addi $s0, $s0, 1
