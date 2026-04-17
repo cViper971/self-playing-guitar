@@ -49,7 +49,7 @@ module Wrapper (
     PWMSerializer #(.PERIOD_WIDTH_NS(20000000), .SYS_FREQ_MHZ(25)) ServoSerializer(clock,1'b0,duty_cycle,servo1);
 
 	// ADD YOUR MEMORY FILE HERE
-	localparam INSTR_FILE = "servo";
+	localparam INSTR_FILE = "guitar";
 	
 	// Main Processing Unit
 	processor CPU(.clock(clock), .reset(reset), 

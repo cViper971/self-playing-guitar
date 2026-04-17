@@ -11,7 +11,7 @@ module RAM #( parameter MEMFILE = "", DATA_WIDTH = 32, ADDRESS_WIDTH = 12, DEPTH
     integer i;
     initial begin
         for (i = 0; i < DEPTH; i = i + 1) begin
-            MemoryArray[i] <= 0;
+            MemoryArray[i] = 0;
         end
         if(MEMFILE != "") begin
             $readmemh(MEMFILE, MemoryArray);

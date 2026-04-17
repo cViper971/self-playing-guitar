@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date             : Fri Apr 17 14:20:56 2026
+| Date             : Fri Apr 17 14:33:55 2026
 | Host             : P1-02 running 64-bit major release  (build 9200)
 | Command          : report_power -file Wrapper_power_routed.rpt -pb Wrapper_power_summary_routed.pb -rpx Wrapper_power_routed.rpx
 | Design           : Wrapper
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.210        |
+| Total On-Chip Power (W)  | 0.213        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.112        |
+| Dynamic (W)              | 0.115        |
 | Device Static (W)        | 0.098        |
 | Effective TJA (C/W)      | 4.6          |
 | Max Ambient (C)          | 84.0         |
@@ -53,19 +53,19 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.002 |        8 |       --- |             --- |
-| Slice Logic    |     0.005 |     4667 |       --- |             --- |
-|   LUT as Logic |     0.005 |     2628 |     63400 |            4.15 |
-|   Register     |    <0.001 |     1504 |    126800 |            1.19 |
+| Slice Logic    |     0.006 |     5516 |       --- |             --- |
+|   LUT as Logic |     0.006 |     3038 |     63400 |            4.79 |
+|   Register     |    <0.001 |     1763 |    126800 |            1.39 |
 |   CARRY4       |    <0.001 |        8 |     15850 |            0.05 |
-|   F7/F8 Muxes  |    <0.001 |        6 |     63400 |           <0.01 |
-|   Others       |     0.000 |      142 |       --- |             --- |
-| Signals        |     0.006 |     4210 |       --- |             --- |
-| Block RAM      |     0.001 |        2 |       135 |            1.48 |
+|   F7/F8 Muxes  |    <0.001 |        5 |     63400 |           <0.01 |
+|   Others       |     0.000 |      211 |       --- |             --- |
+| Signals        |     0.007 |     4852 |       --- |             --- |
+| Block RAM      |     0.002 |        4 |       135 |            2.96 |
 | PLL            |     0.098 |        1 |         6 |           16.67 |
 | DSPs           |    <0.001 |        1 |       240 |            0.42 |
 | I/O            |    <0.001 |       19 |       210 |            9.05 |
 | Static Power   |     0.098 |          |           |                 |
-| Total          |     0.210 |          |           |                 |
+| Total          |     0.213 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -75,7 +75,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.038 |       0.023 |      0.015 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.042 |       0.026 |      0.015 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.067 |       0.049 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -84,7 +84,7 @@ Table of Contents
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.001 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
@@ -149,13 +149,17 @@ Table of Contents
 +--------------------+-----------+
 | Name               | Power (W) |
 +--------------------+-----------+
-| Wrapper            |     0.112 |
-|   CPU              |     0.011 |
-|     DX_IR          |     0.004 |
-|       bits[24].dff |     0.002 |
-|     FD_IR          |     0.002 |
-|       bits[27].dff |     0.001 |
-|   InstMem          |     0.001 |
+| Wrapper            |     0.115 |
+|   CPU              |     0.013 |
+|     DX_IR          |     0.003 |
+|       bits[28].dff |     0.001 |
+|     FD_IR          |     0.003 |
+|       bits[24].dff |     0.001 |
+|       bits[27].dff |     0.002 |
+|     MW_IR          |     0.001 |
+|     XM_IR          |     0.002 |
+|       bits[29].dff |     0.002 |
+|   InstMem          |     0.002 |
 |   RegisterFile     |     0.002 |
 |   pll              |     0.098 |
 |     inst           |     0.098 |

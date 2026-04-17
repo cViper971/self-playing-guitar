@@ -71,6 +71,7 @@ proc create_report { reportName command } {
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 3
+set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -89,8 +90,8 @@ OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_mem {
   {C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/Vivado Timing files/timing.mem}
-  C:/Users/vac23/Documents/final-project/assembly/servo.mem
   C:/Users/vac23/Documents/final-project/songs/song.mem
+  C:/Users/vac23/Documents/final-project/assembly/guitar.mem
 }
 read_verilog -library xil_defaultlib {
   C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/lab9_kit/PWMSerializer.v
