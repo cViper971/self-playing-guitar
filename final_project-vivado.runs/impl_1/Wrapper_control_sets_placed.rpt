@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Fri Apr 17 14:33:19 2026
+| Date         : Fri Apr 17 14:44:22 2026
 | Host         : P1-02 running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file Wrapper_control_sets_placed.rpt
 | Design       : Wrapper
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    40 |
-|    Minimum number of control sets                        |    40 |
+| Total control sets                                       |    41 |
+|    Minimum number of control sets                        |    41 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    37 |
+| Unused register locations in slices containing registers |    39 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,7 +39,7 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    40 |
+| Total control sets |    41 |
 | >= 0 to < 4        |     2 |
 | >= 4 to < 6        |     0 |
 | >= 6 to < 8        |     0 |
@@ -47,7 +47,7 @@ Table of Contents
 | >= 10 to < 12      |     0 |
 | >= 12 to < 14      |     0 |
 | >= 14 to < 16      |     0 |
-| >= 16              |    38 |
+| >= 16              |    39 |
 +--------------------+-------+
 * Control sets can be remapped at either synth_design or opt_design
 
@@ -61,58 +61,59 @@ Table of Contents
 | No           | No                    | No                     |              22 |            8 |
 | No           | No                    | Yes                    |               1 |            1 |
 | No           | Yes                   | No                     |               0 |            0 |
-| Yes          | No                    | No                     |             196 |           72 |
-| Yes          | No                    | Yes                    |            1416 |          635 |
-| Yes          | Yes                   | No                     |             128 |           64 |
+| Yes          | No                    | No                     |             196 |           70 |
+| Yes          | No                    | Yes                    |            1438 |          640 |
+| Yes          | Yes                   | No                     |             128 |           58 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
 
 4. Detailed Control Set Information
 -----------------------------------
 
-+--------------------+------------------------------------------------+--------------------------------+------------------+----------------+--------------+
-|    Clock Signal    |                  Enable Signal                 |        Set/Reset Signal        | Slice Load Count | Bel Load Count | Bels / Slice |
-+--------------------+------------------------------------------------+--------------------------------+------------------+----------------+--------------+
-|  clk0              |                                                | BTNU_IBUF                      |                1 |              1 |         1.00 |
-| ~pll/inst/clk_out1 |                                                |                                |                1 |              1 |         1.00 |
-|  pll/inst/clk_out1 |                                                |                                |                7 |             21 |         3.00 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_28                | BTNU_IBUF                      |               14 |             32 |         2.29 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_5                 | BTNU_IBUF                      |               19 |             32 |         1.68 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_12                | BTNU_IBUF                      |               16 |             32 |         2.00 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_1                 | BTNU_IBUF                      |               32 |             32 |         1.00 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_10                | BTNU_IBUF                      |               15 |             32 |         2.13 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_13                | BTNU_IBUF                      |               17 |             32 |         1.88 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_14                | BTNU_IBUF                      |               13 |             32 |         2.46 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_11                | BTNU_IBUF                      |               15 |             32 |         2.13 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_15                | BTNU_IBUF                      |               13 |             32 |         2.46 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_16                | BTNU_IBUF                      |               13 |             32 |         2.46 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_17                | BTNU_IBUF                      |                9 |             32 |         3.56 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_26                | BTNU_IBUF                      |               12 |             32 |         2.67 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_6                 | BTNU_IBUF                      |                9 |             32 |         3.56 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_19                | BTNU_IBUF                      |                9 |             32 |         3.56 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_29                | BTNU_IBUF                      |               14 |             32 |         2.29 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_3                 | BTNU_IBUF                      |               10 |             32 |         3.20 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_27                | BTNU_IBUF                      |               20 |             32 |         1.60 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_7                 | BTNU_IBUF                      |               10 |             32 |         3.20 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_25                | BTNU_IBUF                      |               10 |             32 |         3.20 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_20                | BTNU_IBUF                      |               12 |             32 |         2.67 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_21                | BTNU_IBUF                      |               29 |             32 |         1.10 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_18                | BTNU_IBUF                      |               22 |             32 |         1.45 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_23                | BTNU_IBUF                      |                8 |             32 |         4.00 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_4                 | BTNU_IBUF                      |               10 |             32 |         3.20 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_31                | BTNU_IBUF                      |               12 |             32 |         2.67 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_9                 | BTNU_IBUF                      |               15 |             32 |         2.13 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_30                | BTNU_IBUF                      |               17 |             32 |         1.88 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_24                | BTNU_IBUF                      |               19 |             32 |         1.68 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_2                 | BTNU_IBUF                      |               20 |             32 |         1.60 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_22                | BTNU_IBUF                      |               11 |             32 |         2.91 |
-|  pll/inst/clk_out1 | CPU/MW_IR/bits[24].dff/q_reg_8                 | BTNU_IBUF                      |                9 |             32 |         3.56 |
-|  pll/inst/clk_out1 | CPU/DX_IR/bits[2].dff/en0                      | CPU/DX_IR/bits[2].dff/q_reg_2  |               28 |             64 |         2.29 |
-|  pll/inst/clk_out1 | CPU/md/multiplier/cnt_reg/bits[21].dff/q_reg_1 | CPU/DX_IR/bits[27].dff/q_reg_2 |               36 |             64 |         1.78 |
-|  pll/inst/clk_out1 | CPU/DX_IR/bits[2].dff/en0                      |                                |               35 |             67 |         1.91 |
-|  pll/inst/clk_out1 | CPU/md/multiplier/cnt_reg/bits[21].dff/q_reg_1 |                                |               37 |            129 |         3.49 |
-|  clk0              | CPU/md/divider/cnt_reg/bits[20].dff/q_reg_1    | BTNU_IBUF                      |               92 |            190 |         2.07 |
-|  clk0              | CPU/md/divider/cnt_reg/bits[20].dff/en00_out   | BTNU_IBUF                      |               89 |            234 |         2.63 |
-+--------------------+------------------------------------------------+--------------------------------+------------------+----------------+--------------+
++--------------------+------------------------------------------------+----------------------------------+------------------+----------------+--------------+
+|    Clock Signal    |                  Enable Signal                 |         Set/Reset Signal         | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------------+------------------------------------------------+----------------------------------+------------------+----------------+--------------+
+|  clk0              |                                                | BTNU_IBUF                        |                1 |              1 |         1.00 |
+| ~pll/inst/clk_out1 |                                                |                                  |                1 |              1 |         1.00 |
+|  pll/inst/clk_out1 |                                                |                                  |                7 |             21 |         3.00 |
+|  clk0              | CPU/md/divider/cnt_reg/bits[20].dff/en00_out   | BTNU_IBUF                        |               18 |             30 |         1.67 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[18]                      | BTNU_IBUF                        |               10 |             32 |         3.20 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[31]                      | BTNU_IBUF                        |               15 |             32 |         2.13 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[12]                      | BTNU_IBUF                        |                8 |             32 |         4.00 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[29]                      | BTNU_IBUF                        |               31 |             32 |         1.03 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[9]                       | BTNU_IBUF                        |                8 |             32 |         4.00 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[27]                      | BTNU_IBUF                        |                7 |             32 |         4.57 |
+|  pll/inst/clk_out1 | CPU/MW_IR/bits[30].dff/writeSel[4]             | BTNU_IBUF                        |               19 |             32 |         1.68 |
+|  pll/inst/clk_out1 | CPU/MW_IR/bits[30].dff/writeSel[2]             | BTNU_IBUF                        |                9 |             32 |         3.56 |
+|  pll/inst/clk_out1 | CPU/MW_IR/bits[30].dff/writeSel[5]             | BTNU_IBUF                        |               11 |             32 |         2.91 |
+|  pll/inst/clk_out1 | CPU/MW_IR/bits[30].dff/writeSel[6]             | BTNU_IBUF                        |               11 |             32 |         2.91 |
+|  pll/inst/clk_out1 | CPU/MW_IR/bits[30].dff/writeSel[1]             | BTNU_IBUF                        |               21 |             32 |         1.52 |
+|  pll/inst/clk_out1 | CPU/MW_IR/bits[30].dff/writeSel[0]             | BTNU_IBUF                        |               29 |             32 |         1.10 |
+|  pll/inst/clk_out1 | CPU/MW_IR/bits[30].dff/writeSel[3]             | BTNU_IBUF                        |                8 |             32 |         4.00 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[15]                      | BTNU_IBUF                        |                8 |             32 |         4.00 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[20]                      | BTNU_IBUF                        |               16 |             32 |         2.00 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[22]                      | BTNU_IBUF                        |               11 |             32 |         2.91 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[30]                      | BTNU_IBUF                        |                9 |             32 |         3.56 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[28]                      | BTNU_IBUF                        |               10 |             32 |         3.20 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[13]                      | BTNU_IBUF                        |                9 |             32 |         3.56 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[14]                      | BTNU_IBUF                        |               14 |             32 |         2.29 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[26]                      | BTNU_IBUF                        |               22 |             32 |         1.45 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[17]                      | BTNU_IBUF                        |               16 |             32 |         2.00 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[19]                      | BTNU_IBUF                        |               11 |             32 |         2.91 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[10]                      | BTNU_IBUF                        |               13 |             32 |         2.46 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[21]                      | BTNU_IBUF                        |               15 |             32 |         2.13 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[11]                      | BTNU_IBUF                        |               14 |             32 |         2.29 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[16]                      | BTNU_IBUF                        |               12 |             32 |         2.67 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[23]                      | BTNU_IBUF                        |               21 |             32 |         1.52 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[24]                      | BTNU_IBUF                        |                8 |             32 |         4.00 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[25]                      | BTNU_IBUF                        |               11 |             32 |         2.91 |
+|  pll/inst/clk_out1 | RegisterFile/writeSel[8]                       | BTNU_IBUF                        |               10 |             32 |         3.20 |
+|  pll/inst/clk_out1 | CPU/md/multiplier/cnt_reg/bits[21].dff/q_reg_1 | CPU/DX_IR/bits[5].dff/ctrl_MULT0 |               33 |             64 |         1.94 |
+|  pll/inst/clk_out1 | CPU/DX_IR/bits[5].dff/en0                      | CPU/DX_IR/bits[5].dff/ctrl_DIV0  |               25 |             64 |         2.56 |
+|  pll/inst/clk_out1 | CPU/DX_IR/bits[5].dff/en0                      |                                  |               32 |             67 |         2.09 |
+|  pll/inst/clk_out1 | CPU/md/multiplier/cnt_reg/bits[21].dff/q_reg_1 |                                  |               38 |            129 |         3.39 |
+|  clk0              | CPU/md/divider/cnt_reg/bits[20].dff/en0        | BTNU_IBUF                        |              102 |            190 |         1.86 |
+|  clk0              | CPU/md/divider/cnt_reg/bits[20].dff/q_reg_0    | BTNU_IBUF                        |              103 |            226 |         2.19 |
++--------------------+------------------------------------------------+----------------------------------+------------------+----------------+--------------+
 
 
