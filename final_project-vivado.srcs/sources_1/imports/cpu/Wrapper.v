@@ -39,15 +39,13 @@ module Wrapper (
 	wire[31:0] ram_dataOut;
     reg [15:0] SW_Q, SW_M;
 
-    // ms timer MMIO: read address 4100 returns free-running ms counter
-    localparam CYCLES_PER_MS = 25000; // 25 MHz clock
     reg [31:0] ms_counter;
     reg [14:0] ms_prescale;
     always @(posedge clock) begin
         if (reset) begin
             ms_counter  <= 32'd0;
             ms_prescale <= 15'd0;
-        end else if (ms_prescale == CYCLES_PER_MS - 1) begin
+        end else if (ms_prescale >= 25000 - 1) begin
             ms_prescale <= 15'd0;
             ms_counter  <= ms_counter + 32'd1;
         end else begin
