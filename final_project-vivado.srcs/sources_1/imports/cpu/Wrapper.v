@@ -39,8 +39,8 @@ module Wrapper (
 	wire[31:0] ram_dataOut;
     reg [15:0] SW_Q, SW_M;
 
-    reg [31:0] ms_counter;
-    reg [14:0] ms_prescale;
+    reg [31:0] ms_counter  = 32'd0;
+	reg [14:0] ms_prescale = 15'd0;
     always @(posedge clock) begin
         if (reset) begin
             ms_counter  <= 32'd0;
