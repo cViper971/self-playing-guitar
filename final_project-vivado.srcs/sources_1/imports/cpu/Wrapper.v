@@ -28,7 +28,7 @@ module Wrapper (
     input clk_100mhz,
     input BTNU, 
     input [15:0] SW,
-    output reg [15:0] LED, output servo1);
+    output reg [15:0] LED, output[3:0] servos);
     wire clock, reset;
     assign reset = BTNU; 
 	wire rwe, mwe;
@@ -52,17 +52,28 @@ module Wrapper (
             ms_prescale <= ms_prescale + 15'd1;
         end
     end
-    assign memDataOut = (memAddr == 32'd4100) ? ms_counter : ram_dataOut;
     
+    localparam n_servos  = 4;
+
+    assign memDataOut = (memAddr == 32'd4096) ? ms_counter : ram_dataOut;
+
     clk_wiz_0 pll (.clk_out1(clock),.reset(reset),.locked(),.clk_in1(clk_100mhz));
-    
-    reg [9:0] duty_cycle;
+
+    reg [9:0] duty [0:n_servos-1];
+    integer si;
+    initial for (si = 0; si < n_servos; si = si + 1) duty[si] = 10'd0;
+
+    wire [31:0] servo_off   = memAddr - 32'd4100;
     always @(posedge clock) begin
-        if(memAddr == 32'd4096 && mwe)
-            duty_cycle <= memDataIn[9:0];
+        if (mwe && (servo_off < n_servos*4) && (servo_off[1:0] == 2'b00))
+            duty[servo_off[3:2]] <= memDataIn[9:0];
     end
-    
-    PWMSerializer #(.PERIOD_WIDTH_NS(20000000), .SYS_FREQ_MHZ(25)) ServoSerializer(clock,1'b0,duty_cycle,servo1);
+
+    genvar gi;
+    generate for (gi = 0; gi < n_servos; gi = gi + 1) begin : servo_gen
+        PWMSerializer #(.PERIOD_WIDTH_NS(20000000), .SYS_FREQ_MHZ(25))
+            S(clock, 1'b0, duty[gi], servos[gi]);
+    end endgenerate
 
 	// ADD YOUR MEMORY FILE HERE
 	localparam INSTR_FILE = "guitar";
@@ -96,7 +107,6 @@ module Wrapper (
 		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB));
 						
 	// Processor Memory (RAM)
-	// Gate wEn so MMIO writes (addr >= 4096) don't alias into RAM.
 	wire ram_wEn = mwe & (memAddr[31:12] == 20'd0);
 	RAM #(.MEMFILE("song.mem"))
 	ProcMem(.clk(clock),
