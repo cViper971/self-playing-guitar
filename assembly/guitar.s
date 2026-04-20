@@ -92,14 +92,16 @@ done:
 
 parse_timestamp:
     addi $v0, $0,  0
-    addi $s0, $s0, 1
-    addi $t2, $0,  10           # '\n'
     addi $t5, $0,  48           # '0'
+    addi $t2, $0,  32           # ' '
+pt_skip:
+    lw   $t1, 0($s0)
+    bne  $t1, $t2, pt_loop
+    addi $s0, $s0, 1
+    j    pt_skip
 pt_loop:
     lw   $t1, 0($s0)
-    bne  $t1, $t2, pt_digit
-    j    pt_done
-pt_digit:
+    blt  $t1, $t5, pt_done
     sll  $t3, $v0, 3
     sll  $t4, $v0, 1
     add  $v0, $t3, $t4
@@ -108,7 +110,6 @@ pt_digit:
     addi $s0, $s0, 1
     j    pt_loop
 pt_done:
-    addi $s0, $s0, 1
     jr   $ra
 
 wait_until:
