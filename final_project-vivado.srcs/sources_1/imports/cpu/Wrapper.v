@@ -33,10 +33,28 @@ module Wrapper (
     assign reset = BTNU; 
 	wire rwe, mwe;
 	wire[4:0] rd, rs1, rs2;
-	wire[31:0] instAddr, instData, 
+	wire[31:0] instAddr, instData,
 		rData, regA, regB,
 		memAddr, memDataIn, memDataOut, data;
-    reg [15:0] SW_Q, SW_M; 
+	wire[31:0] ram_dataOut;
+    reg [15:0] SW_Q, SW_M;
+
+    // ms timer MMIO: read address 4100 returns free-running ms counter
+    localparam CYCLES_PER_MS = 25000; // 25 MHz clock
+    reg [31:0] ms_counter;
+    reg [14:0] ms_prescale;
+    always @(posedge clock) begin
+        if (reset) begin
+            ms_counter  <= 32'd0;
+            ms_prescale <= 15'd0;
+        end else if (ms_prescale == CYCLES_PER_MS - 1) begin
+            ms_prescale <= 15'd0;
+            ms_counter  <= ms_counter + 32'd1;
+        end else begin
+            ms_prescale <= ms_prescale + 15'd1;
+        end
+    end
+    assign memDataOut = (memAddr == 32'd4100) ? ms_counter : ram_dataOut;
     
     clk_wiz_0 pll (.clk_out1(clock),.reset(reset),.locked(),.clk_in1(clk_100mhz));
     
@@ -80,12 +98,14 @@ module Wrapper (
 		.data_writeReg(rData), .data_readRegA(regA), .data_readRegB(regB));
 						
 	// Processor Memory (RAM)
+	// Gate wEn so MMIO writes (addr >= 4096) don't alias into RAM.
+	wire ram_wEn = mwe & (memAddr[31:12] == 20'd0);
 	RAM #(.MEMFILE("song.mem"))
-	ProcMem(.clk(clock), 
-		.wEn(mwe), 
-		.addr(memAddr[11:0]), 
-		.dataIn(memDataIn), 
-		.dataOut(memDataOut));
+	ProcMem(.clk(clock),
+		.wEn(ram_wEn),
+		.addr(memAddr[11:0]),
+		.dataIn(memDataIn),
+		.dataOut(ram_dataOut));
 		
 	
 
