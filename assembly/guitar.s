@@ -1,17 +1,33 @@
-addi $s0, $0,  0            # song pointer
-addi $s2, $0,  4096         # ms timer MMIO
-addi $s3, $0,  70           # 'F'
-addi $s4, $0,  80           # 'P'
-addi $s5, $0,  0            # pluck 0 state
-addi $s6, $0,  0            # pluck 1 state
+addi $sp, $0,  256  # RAM start
+addi $s0, $0,  0    # song pointer
+addi $s2, $0,  4096 # ms timer MMIO
+addi $s3, $0,  70   # 'F'
+addi $s4, $0,  80   # 'P'
+addi $s5, $0,  2    # N_PLUCK
+addi $s6, $0,  2    # N_FRET
 
-# Initialize all four servos to 52
-addi $t0, $0,  52
-sw   $t0, 4100($0)
-sw   $t0, 4104($0)
-sw   $t0, 4108($0)
-sw   $t0, 4112($0)
+#set pluck memory to 0
+addi $t0, $0,  0
+init_ps_body:
+    sll  $t1, $t0, 2
+    add  $t2, $sp, $t1
+    sw   $0,  0($t2)
+    addi $t0, $t0, 1
+    bne  $t0, $s5, init_ps_body
 
+#set all motors to 52 (might need to change)
+addi $t0, $0,  0
+add  $t1, $s5, $s6
+addi $t2, $0,  52
+init_sv_body:
+    sll  $t3, $t0, 2
+    addi $t4, $0,  4100
+    add  $t4, $t4, $t3
+    sw   $t2, 0($t4)
+    addi $t0, $t0, 1
+    bne  $t0, $t1, init_sv_body
+
+#main parse branching
 read_note:
     lw   $t0, 0($s0)
     bne  $t0, $0,  not_done
@@ -26,65 +42,80 @@ not_P:
     addi $s0, $s0, 1
     j    read_note
 
+#handle plucking
 handle_P:
     addi $s0, $s0, 2
     lw   $t0, 0($s0)
-    addi $t0, $t0, -48
+    addi $t0, $t0, -48          # pluck index
     addi $s0, $s0, 1
 
     jal  parse_timestamp
     add  $a0, $0,  $v0
     jal  wait_until
 
-    bne  $t0, $0,  flip_p1
+    sll  $t1, $t0, 2
+    add  $t2, $sp, $t1
+    lw   $t3, 0($t2)
     addi $t9, $0,  1
-    sub  $s5, $t9, $s5
-    add  $t6, $0,  $s5
-    addi $t8, $0,  4100
-    j    p_emit
-flip_p1:
-    addi $t9, $0,  1
-    sub  $s6, $t9, $s6
-    add  $t6, $0,  $s6
-    addi $t8, $0,  4104
-p_emit:
-    bne  $t6, $0,  p_high
-    addi $t1, $0,  52
-    sw   $t1, 0($t8)
+    sub  $t3, $t9, $t3          # toggle 0<->1
+    sw   $t3, 0($t2)
+
+    addi $t4, $0,  4100
+    add  $t4, $t4, $t1          # &pluck_servo[idx]
+    bne  $t3, $0,  p_high
+    addi $t5, $0,  52
+    sw   $t5, 0($t4)
     j    read_note
 p_high:
-    addi $t1, $0,  101
-    sw   $t1, 0($t8)
+    addi $t5, $0,  101
+    sw   $t5, 0($t4)
     j    read_note
 
+#handle fretting
 handle_F:
     addi $s0, $s0, 2
-    lw   $t0, 0($s0)
-    addi $t0, $t0, -48
+
+    sll  $t8, $s5, 2
+    add  $t8, $sp, $t8
+
+    addi $t0, $0,  0            # i = 0
+
+f_read_body:
+    lw   $t2, 0($s0)
+    addi $t2, $t2, -48          # fret value
     addi $s0, $s0, 1
-    lw   $t6, 0($s0)
-    addi $t6, $t6, -48
-    addi $s0, $s0, 1
+    sll  $t3, $t0, 2
+    add  $t4, $t8, $t3
+    sw   $t2, 0($t4)
+    addi $t0, $t0, 1
+    bne  $t0, $s6, f_read_body
 
     jal  parse_timestamp
     add  $a0, $0,  $v0
     jal  wait_until
 
-    bne  $t0, $0,  f0_high
+    # fret_servo_base = 4100 + 4*N_PLUCK
+    sll  $t9, $s5, 2
+    addi $t6, $0,  4100
+    add  $t6, $t6, $t9
+
+    addi $t0, $0,  0
+
+f_write_body:
+    sll  $t3, $t0, 2
+    add  $t4, $t8, $t3          # &fret_input[i]
+    lw   $t2, 0($t4)
+    add  $t5, $t6, $t3          # &fret_servo[i]
+    bne  $t2, $0,  f_hi
     addi $t1, $0,  52
-    sw   $t1, 4108($0)
-    j    f1_emit
-f0_high:
+    sw   $t1, 0($t5)
+    j    f_next
+f_hi:
     addi $t1, $0,  101
-    sw   $t1, 4108($0)
-f1_emit:
-    bne  $t6, $0,  f1_high
-    addi $t1, $0,  52
-    sw   $t1, 4112($0)
-    j    read_note
-f1_high:
-    addi $t1, $0,  101
-    sw   $t1, 4112($0)
+    sw   $t1, 0($t5)
+f_next:
+    addi $t0, $t0, 1
+    bne  $t0, $s6, f_write_body
     j    read_note
 
 done:
