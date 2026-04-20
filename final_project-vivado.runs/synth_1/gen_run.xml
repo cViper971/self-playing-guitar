@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1776705778">
+<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1776706836">
   <File Type="PA-TCL" Name="Wrapper.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="Wrapper_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="Wrapper_reports.tcl"/>
@@ -219,14 +219,6 @@
         <Attr Name="ImportTime" Val="1774449914"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PSRCDIR/sources_1/imports/Vivado Timing files/timing.mem">
-      <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../Downloads/Vivado Timing Files/Vivado Timing files/timing.mem"/>
-        <Attr Name="ImportTime" Val="1774450536"/>
-        <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>

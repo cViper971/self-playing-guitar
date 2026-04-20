@@ -89,7 +89,6 @@ set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_mem {
-  {C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/imports/Vivado Timing files/timing.mem}
   C:/Users/vac23/Documents/final-project/songs/song.mem
   C:/Users/vac23/Documents/final-project/assembly/guitar.mem
 }
