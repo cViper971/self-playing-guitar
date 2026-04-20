@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date             : Mon Apr 20 13:10:01 2026
+| Date             : Mon Apr 20 13:25:55 2026
 | Host             : P1-07 running 64-bit major release  (build 9200)
 | Command          : report_power -file Wrapper_power_routed.rpt -pb Wrapper_power_summary_routed.pb -rpx Wrapper_power_routed.rpx
 | Design           : Wrapper
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.003 |        8 |       --- |             --- |
-| Slice Logic    |     0.007 |     5799 |       --- |             --- |
-|   LUT as Logic |     0.007 |     3215 |     63400 |            5.07 |
-|   Register     |    <0.001 |     1832 |    126800 |            1.44 |
+| Slice Logic    |     0.007 |     5600 |       --- |             --- |
+|   LUT as Logic |     0.007 |     3067 |     63400 |            4.84 |
+|   Register     |    <0.001 |     1828 |    126800 |            1.44 |
 |   CARRY4       |    <0.001 |       20 |     15850 |            0.13 |
-|   F7/F8 Muxes  |    <0.001 |        6 |     63400 |           <0.01 |
+|   F7/F8 Muxes  |    <0.001 |       12 |     63400 |            0.02 |
 |   Others       |     0.000 |      214 |       --- |             --- |
-| Signals        |     0.009 |     5162 |       --- |             --- |
+| Signals        |     0.008 |     4921 |       --- |             --- |
 | Block RAM      |     0.004 |        8 |       135 |            5.93 |
 | PLL            |     0.098 |        1 |         6 |           16.67 |
 | DSPs           |    <0.001 |        1 |       240 |            0.42 |
@@ -75,7 +75,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.047 |       0.031 |      0.015 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.046 |       0.031 |      0.015 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.067 |       0.049 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -152,13 +152,12 @@ Table of Contents
 | Wrapper            |     0.120 |
 |   CPU              |     0.015 |
 |     DX_IR          |     0.002 |
-|     FD_IR          |     0.003 |
-|       bits[30].dff |     0.003 |
-|     MW_IR          |     0.003 |
-|       bits[27].dff |     0.002 |
-|     XM_IR          |     0.003 |
-|       bits[28].dff |     0.002 |
-|     md             |     0.001 |
+|     FD_IR          |     0.004 |
+|       bits[27].dff |     0.003 |
+|     MW_IR          |     0.002 |
+|     XM_IR          |     0.004 |
+|       bits[29].dff |     0.001 |
+|       bits[31].dff |     0.002 |
 |   InstMem          |     0.002 |
 |   ProcMem          |     0.002 |
 |   RegisterFile     |     0.003 |
