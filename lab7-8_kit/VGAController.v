@@ -13,7 +13,7 @@ module VGAController(
 	);
 	
 	// Lab Memory Files Location
-	localparam FILES_PATH = "C:/Users/yg205/Documents/test/lab_kit/";
+	localparam FILES_PATH = "C:\Users\vac23\Documents\final-project\lab7-8_kit";
 
 	// VGA Timing Generation for a Standard VGA Screen
 	localparam 
