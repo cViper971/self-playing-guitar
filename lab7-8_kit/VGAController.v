@@ -75,9 +75,42 @@ module VGAController(
 		.wEn(1'b0)); 						       // We're always reading
 	
 
+	// Album selection via BTNL / BTNR
+	localparam [9:0] ALBUM_TOP    = 10'd180;
+	localparam [9:0] ALBUM_SIZE   = 10'd150;
+	localparam [9:0] ALBUM_BORDER = 10'd5;
+
+	reg btnl_prev = 1'b0, btnr_prev = 1'b0;
+	reg [1:0] selected = 2'd0;
+	always @(posedge clk) begin
+		if (reset) begin
+			selected  <= 2'd0;
+			btnl_prev <= 1'b0;
+			btnr_prev <= 1'b0;
+		end else begin
+			btnl_prev <= BTNL;
+			btnr_prev <= BTNR;
+			if (BTNL && !btnl_prev && selected != 2'd0)
+				selected <= selected - 2'd1;
+			else if (BTNR && !btnr_prev && selected != 2'd2)
+				selected <= selected + 2'd1;
+		end
+	end
+
+	wire [9:0] sel_left = (selected == 2'd0) ? 10'd40  :
+	                      (selected == 2'd1) ? 10'd245 :
+	                                           10'd450;
+	wire in_outer = (x >= sel_left - ALBUM_BORDER) &&
+	                (x <  sel_left + ALBUM_SIZE + ALBUM_BORDER) &&
+	                (y >= ALBUM_TOP - ALBUM_BORDER) &&
+	                (y <  ALBUM_TOP + ALBUM_SIZE + ALBUM_BORDER);
+	wire in_inner = (x >= sel_left) && (x < sel_left + ALBUM_SIZE) &&
+	                (y >= ALBUM_TOP) && (y < ALBUM_TOP + ALBUM_SIZE);
+	wire in_border = in_outer && !in_inner;
+
 	// Assign to output color from register if active
-	wire[BITS_PER_COLOR-1:0] colorOut; 			  // Output color 
-	assign colorOut = active ? colorData : 12'd0; // When not active, output black
+	wire[BITS_PER_COLOR-1:0] colorOut; 			  // Output color
+	assign colorOut = active ? (in_border ? 12'hF00 : colorData) : 12'd0;
 
 	// Quickly assign the output colors to their channels using concatenation
 	assign {VGA_R, VGA_G, VGA_B} = colorOut;
