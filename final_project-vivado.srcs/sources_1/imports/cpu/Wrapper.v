@@ -31,12 +31,12 @@ module Wrapper (
 	input BTNL,
 	input BTNR,
     input [15:0] SW,
-    output reg [15:0] LED, output[3:0] servos
+    output reg [15:0] LED, output[3:0] servos,
 	output hSync,
 	output vSync,
 	output[3:0] VGA_R,
 	output[3:0] VGA_G,
-	output[3:0] VGA_B,
+	output[3:0] VGA_B
 	);
     wire clock, reset;
     assign reset = BTNU; 
@@ -124,6 +124,6 @@ module Wrapper (
 		.dataIn(memDataIn),
 		.dataOut(ram_dataOut));
 		
-	VGAController vga(.clk(clock), .reset(reset), .hSync(hSync), .vSync(vSync), .VGA_R(VGA_R), .VGA_G(VGA_G), .VGA_B(VGA_B));
+	VGAController vga(.clk(clock), .reset(reset), .hSync(hSync), .vSync(vSync), .VGA_R(VGA_R), .VGA_G(VGA_G), .VGA_B(VGA_B), .BTNC(BTNC), .BTNL(BTNL), .BTNR(BTNR));
 
 endmodule

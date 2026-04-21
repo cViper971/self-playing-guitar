@@ -9,7 +9,7 @@ module VGAController(
 	output[3:0] VGA_B,  // Blue Signal Bits
 	input BTNC,
 	input BTNL,
-	input BTNR,
+	input BTNR
 	);
 	
 	// Lab Memory Files Location
@@ -28,7 +28,7 @@ module VGAController(
 		.HEIGHT(VIDEO_HEIGHT), // Use the standard VGA Values
 		.WIDTH(VIDEO_WIDTH))
 	Display( 
-		.clk(clk),  	   // 25MHz Pixel Clock
+		.clk25(clk),  	   // 25MHz Pixel Clock
 		.reset(reset),		   // Reset Signal
 		.screenEnd(screenEnd), // High for one cycle when between two frames
 		.active(active),	   // High when drawing pixels
