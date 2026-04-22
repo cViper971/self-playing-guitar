@@ -31,7 +31,7 @@ module Wrapper (
 	input BTNL,
 	input BTNR,
     input [15:0] SW,
-    output reg [15:0] LED, output[3:0] servos,
+    output reg [15:0] LED, output[8:0] servos,
 	output hSync,
 	output vSync,
 	output[3:0] VGA_R,
@@ -62,7 +62,7 @@ module Wrapper (
         end
     end
     
-    localparam n_servos  = 4;
+    localparam n_servos  = 9;
 
     wire [1:0] selected;
     assign memDataOut = (memAddr == 32'd4096) ? ms_counter :
@@ -79,7 +79,7 @@ module Wrapper (
     wire [31:0] servo_off   = memAddr - 32'd4100;
     always @(posedge clock) begin
         if (mwe && (servo_off < n_servos*4) && (servo_off[1:0] == 2'b00))
-            duty[servo_off[3:2]] <= memDataIn[9:0];
+            duty[servo_off[5:2]] <= memDataIn[9:0];
     end
 
     genvar gi;

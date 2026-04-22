@@ -2,8 +2,8 @@ addi $sp, $0,  3072 # RAM scratch base (above song data)
 addi $s2, $0,  4096 # ms timer MMIO
 addi $s3, $0,  70   # 'F'
 addi $s4, $0,  80   # 'P'
-addi $s5, $0,  2    # N_PLUCK
-addi $s6, $0,  2    # N_FRET
+addi $s5, $0,  4    # N_PLUCK
+addi $s6, $0,  5    # N_FRET
 
 # wait until BTNC presse
 addi $t9, $0,  4097
