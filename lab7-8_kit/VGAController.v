@@ -11,9 +11,6 @@ module VGAController(
 	input BTNL,
 	input BTNR
 	);
-	
-	// Lab Memory Files Location
-	localparam FILES_PATH = "C:/Users/chand/Documents/duke/ece350/final-project/lab7-8_kit/";
 
 	// VGA Timing Generation for a Standard VGA Screen
 	localparam 
@@ -67,7 +64,7 @@ module VGAController(
 		.DEPTH(PALETTE_COLOR_COUNT), 		       // Set depth to contain every color		
 		.DATA_WIDTH(BITS_PER_COLOR), 		       // Set data width according to the bits per color
 		.ADDRESS_WIDTH(PALETTE_ADDRESS_WIDTH),     // Set address width according to the color count
-		.MEMFILE({FILES_PATH, "colors.mem"}))  // Memory initialization
+		.MEMFILE("colors.mem"))  // Memory initialization
 	ColorPalette(
 		.clk(clk), 							   	   // Rising edge of the 100 MHz clk
 		.addr(colorAddr),					       // Address from the ImageData RAM
