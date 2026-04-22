@@ -40,8 +40,8 @@ init_pluck_sv:
     bne  $t0, $s5, init_pluck_sv
 
 # init fret servos to off position per-index
-#   LSB(i)=0 (frets 1/3/5): off = 90 deg = 102
-#   LSB(i)=1 (frets 2/4):   off = 0  deg = 77
+#   LSB(i)=0 (frets 1/3/5): off = 77
+#   LSB(i)=1 (frets 2/4):   off = 26
 sll  $t6, $s5, 2
 addi $t0, $0,  0
 addi $t7, $0,  1
@@ -51,11 +51,11 @@ init_fret_sv:
     add  $t4, $t4, $t6
     add  $t4, $t4, $t3          # &fret_servo[i]
     and  $t9, $t0, $t7          # LSB(i)
-    bne  $t9, $0,  init_fret_zero
-    addi $t2, $0,  102
-    j    init_fret_store
-init_fret_zero:
+    bne  $t9, $0,  init_fret_lsb1
     addi $t2, $0,  77
+    j    init_fret_store
+init_fret_lsb1:
+    addi $t2, $0,  26
 init_fret_store:
     sw   $t2, 0($t4)
     addi $t0, $t0, 1
@@ -142,12 +142,12 @@ f_write_body:
     add  $t5, $t6, $t3          # &fret_servo[i]
     addi $t7, $0,  1
     and  $t9, $t0, $t7          # LSB(i): 0 for frets 1/3/5, 1 for frets 2/4
-    bne  $t9, $t2, f_zero_deg   # LSB != input -> 0 deg
-    addi $t1, $0,  102          # LSB == input -> 90 deg
+    bne  $t9, $t2, f_on
+    addi $t1, $0,  77           # LSB == input -> off
     sw   $t1, 0($t5)
     j    f_next
-f_zero_deg:
-    addi $t1, $0,  77
+f_on:
+    addi $t1, $0,  26           # LSB != input -> on
     sw   $t1, 0($t5)
 f_next:
     addi $t0, $t0, 1
