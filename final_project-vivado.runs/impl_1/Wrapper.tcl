@@ -17,7 +17,7 @@ proc create_report { reportName command } {
   }
 }
 namespace eval ::optrace {
-  variable script "C:/Users/vac23/Documents/final-project/final_project-vivado.runs/impl_1/Wrapper.tcl"
+  variable script "C:/Users/Siddh/Documents/Duke/Class/Year2/ECE350/final-project/final_project-vivado.runs/impl_1/Wrapper.tcl"
   variable category "vivado_impl"
 }
 
@@ -123,28 +123,30 @@ set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
   set_param chipscope.maxJobs 3
-  set_param xicom.use_bs_reader 1
+  set_param runs.launchOptions { -jobs 14  }
 OPTRACE "create in-memory project" START { }
   create_project -in_memory -part xc7a100tcsg324-1
   set_property design_mode GateLvl [current_fileset]
   set_param project.singleFileAddWarning.threshold 0
 OPTRACE "create in-memory project" END { }
 OPTRACE "set parameters" START { }
-  set_property webtalk.parent_dir C:/Users/vac23/Documents/final-project/final_project-vivado.cache/wt [current_project]
-  set_property parent.project_path C:/Users/vac23/Documents/final-project/final_project-vivado.xpr [current_project]
-  set_property ip_output_repo C:/Users/vac23/Documents/final-project/final_project-vivado.cache/ip [current_project]
+  set_property webtalk.parent_dir C:/Users/Siddh/Documents/Duke/Class/Year2/ECE350/final-project/final_project-vivado.cache/wt [current_project]
+  set_property parent.project_path C:/Users/Siddh/Documents/Duke/Class/Year2/ECE350/final-project/final_project-vivado.xpr [current_project]
+  set_property ip_output_repo C:/Users/Siddh/Documents/Duke/Class/Year2/ECE350/final-project/final_project-vivado.cache/ip [current_project]
   set_property ip_cache_permissions {read write} [current_project]
   set_property XPM_LIBRARIES XPM_CDC [current_project]
 OPTRACE "set parameters" END { }
 OPTRACE "add files" START { }
-  add_files -quiet C:/Users/vac23/Documents/final-project/final_project-vivado.runs/synth_1/Wrapper.dcp
-  read_ip -quiet C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
+  add_files -quiet C:/Users/Siddh/Documents/Duke/Class/Year2/ECE350/final-project/final_project-vivado.runs/synth_1/Wrapper.dcp
+  read_ip -quiet C:/Users/Siddh/Documents/Duke/Class/Year2/ECE350/final-project/final_project-vivado.srcs/sources_1/ip/clk_wiz_0/clk_wiz_0.xci
 OPTRACE "read constraints: implementation" START { }
-  read_xdc C:/Users/vac23/Documents/final-project/final_project-vivado.srcs/constrs_1/imports/Downloads/Nexys-A7-100T-Master.xdc
+  read_xdc C:/Users/Siddh/Documents/Duke/Class/Year2/ECE350/final-project/final_project-vivado.srcs/constrs_1/imports/Downloads/Nexys-A7-100T-Master.xdc
 OPTRACE "read constraints: implementation" END { }
+OPTRACE "read constraints: implementation_pre" START { }
+OPTRACE "read constraints: implementation_pre" END { }
 OPTRACE "add files" END { }
 OPTRACE "link_design" START { }
-  link_design -top Wrapper -part xc7a100tcsg324-1
+  link_design -top Wrapper -part xc7a100tcsg324-1 
 OPTRACE "link_design" END { }
 OPTRACE "gray box cells" START { }
 OPTRACE "gray box cells" END { }
@@ -175,12 +177,12 @@ OPTRACE "opt_design" START { }
 OPTRACE "opt_design" END { }
 OPTRACE "read constraints: opt_design_post" START { }
 OPTRACE "read constraints: opt_design_post" END { }
-OPTRACE "Opt Design: write_checkpoint" START { CHECKPOINT }
-  write_checkpoint -force Wrapper_opt.dcp
-OPTRACE "Opt Design: write_checkpoint" END { }
 OPTRACE "opt_design reports" START { REPORT }
   create_report "impl_1_opt_report_drc_0" "report_drc -file Wrapper_drc_opted.rpt -pb Wrapper_drc_opted.pb -rpx Wrapper_drc_opted.rpx"
 OPTRACE "opt_design reports" END { }
+OPTRACE "Opt Design: write_checkpoint" START { CHECKPOINT }
+  write_checkpoint -force Wrapper_opt.dcp
+OPTRACE "Opt Design: write_checkpoint" END { }
   close_msg_db -file opt_design.pb
 } RESULT]
 if {$rc} {
@@ -209,14 +211,14 @@ OPTRACE "place_design" START { }
 OPTRACE "place_design" END { }
 OPTRACE "read constraints: place_design_post" START { }
 OPTRACE "read constraints: place_design_post" END { }
-OPTRACE "Place Design: write_checkpoint" START { CHECKPOINT }
-  write_checkpoint -force Wrapper_placed.dcp
-OPTRACE "Place Design: write_checkpoint" END { }
 OPTRACE "place_design reports" START { REPORT }
   create_report "impl_1_place_report_io_0" "report_io -file Wrapper_io_placed.rpt"
   create_report "impl_1_place_report_utilization_0" "report_utilization -file Wrapper_utilization_placed.rpt -pb Wrapper_utilization_placed.pb"
   create_report "impl_1_place_report_control_sets_0" "report_control_sets -verbose -file Wrapper_control_sets_placed.rpt"
 OPTRACE "place_design reports" END { }
+OPTRACE "Place Design: write_checkpoint" START { CHECKPOINT }
+  write_checkpoint -force Wrapper_placed.dcp
+OPTRACE "Place Design: write_checkpoint" END { }
   close_msg_db -file place_design.pb
 } RESULT]
 if {$rc} {
@@ -240,11 +242,11 @@ OPTRACE "phys_opt_design" START { }
 OPTRACE "phys_opt_design" END { }
 OPTRACE "read constraints: phys_opt_design_post" START { }
 OPTRACE "read constraints: phys_opt_design_post" END { }
+OPTRACE "phys_opt_design report" START { REPORT }
+OPTRACE "phys_opt_design report" END { }
 OPTRACE "Post-Place Phys Opt Design: write_checkpoint" START { CHECKPOINT }
   write_checkpoint -force Wrapper_physopt.dcp
 OPTRACE "Post-Place Phys Opt Design: write_checkpoint" END { }
-OPTRACE "phys_opt_design report" START { REPORT }
-OPTRACE "phys_opt_design report" END { }
   close_msg_db -file phys_opt_design.pb
 } RESULT]
 if {$rc} {
@@ -268,25 +270,25 @@ OPTRACE "route_design" START { }
 OPTRACE "route_design" END { }
 OPTRACE "read constraints: route_design_post" START { }
 OPTRACE "read constraints: route_design_post" END { }
-OPTRACE "Route Design: write_checkpoint" START { CHECKPOINT }
-  write_checkpoint -force Wrapper_routed.dcp
-OPTRACE "Route Design: write_checkpoint" END { }
 OPTRACE "route_design reports" START { REPORT }
   create_report "impl_1_route_report_drc_0" "report_drc -file Wrapper_drc_routed.rpt -pb Wrapper_drc_routed.pb -rpx Wrapper_drc_routed.rpx"
   create_report "impl_1_route_report_methodology_0" "report_methodology -file Wrapper_methodology_drc_routed.rpt -pb Wrapper_methodology_drc_routed.pb -rpx Wrapper_methodology_drc_routed.rpx"
   create_report "impl_1_route_report_power_0" "report_power -file Wrapper_power_routed.rpt -pb Wrapper_power_summary_routed.pb -rpx Wrapper_power_routed.rpx"
   create_report "impl_1_route_report_route_status_0" "report_route_status -file Wrapper_route_status.rpt -pb Wrapper_route_status.pb"
-  create_report "impl_1_route_report_timing_summary_0" "report_timing_summary -max_paths 10 -file Wrapper_timing_summary_routed.rpt -pb Wrapper_timing_summary_routed.pb -rpx Wrapper_timing_summary_routed.rpx -warn_on_violation "
+  create_report "impl_1_route_report_timing_summary_0" "report_timing_summary -max_paths 10 -report_unconstrained -file Wrapper_timing_summary_routed.rpt -pb Wrapper_timing_summary_routed.pb -rpx Wrapper_timing_summary_routed.rpx -warn_on_violation "
   create_report "impl_1_route_report_incremental_reuse_0" "report_incremental_reuse -file Wrapper_incremental_reuse_routed.rpt"
   create_report "impl_1_route_report_clock_utilization_0" "report_clock_utilization -file Wrapper_clock_utilization_routed.rpt"
   create_report "impl_1_route_report_bus_skew_0" "report_bus_skew -warn_on_violation -file Wrapper_bus_skew_routed.rpt -pb Wrapper_bus_skew_routed.pb -rpx Wrapper_bus_skew_routed.rpx"
 OPTRACE "route_design reports" END { }
+OPTRACE "Route Design: write_checkpoint" START { CHECKPOINT }
+  write_checkpoint -force Wrapper_routed.dcp
+OPTRACE "Route Design: write_checkpoint" END { }
 OPTRACE "route_design misc" START { }
   close_msg_db -file route_design.pb
-OPTRACE "route_design write_checkpoint" START { CHECKPOINT }
-OPTRACE "route_design write_checkpoint" END { }
 } RESULT]
 if {$rc} {
+OPTRACE "route_design write_checkpoint" START { CHECKPOINT }
+OPTRACE "route_design write_checkpoint" END { }
   write_checkpoint -force Wrapper_routed_error.dcp
   step_failed route_design
   return -code error $RESULT

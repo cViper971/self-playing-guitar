@@ -1,8 +1,8 @@
-Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
--------------------------------------------------------------------------------------------------------------------------------------------
-| Tool Version     : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date             : Tue Apr 21 20:04:57 2026
-| Host             : P1-01 running 64-bit major release  (build 9200)
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date             : Wed Apr 22 00:48:44 2026
+| Host             : DESKTOP-ROFO1HD running 64-bit major release  (build 9200)
 | Command          : report_power -file Wrapper_power_routed.rpt -pb Wrapper_power_summary_routed.pb -rpx Wrapper_power_routed.rpx
 | Design           : Wrapper
 | Device           : xc7a100tcsg324-1
@@ -10,7 +10,7 @@ Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 | Grade            : commercial
 | Process          : typical
 | Characterization : Production
--------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------
 
 Power Report
 
@@ -30,15 +30,15 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.220        |
+| Total On-Chip Power (W)  | 0.234        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.122        |
-| Device Static (W)        | 0.098        |
+| Dynamic (W)              | 0.132        |
+| Device Static (W)        | 0.102        |
 | Effective TJA (C/W)      | 4.6          |
-| Max Ambient (C)          | 84.0         |
-| Junction Temperature (C) | 26.0         |
-| Confidence Level         | Medium       |
+| Max Ambient (C)          | 83.9         |
+| Junction Temperature (C) | 26.1         |
+| Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
 | Design Nets Matched      | NA           |
@@ -52,20 +52,20 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.003 |        8 |       --- |             --- |
-| Slice Logic    |     0.007 |     6077 |       --- |             --- |
-|   LUT as Logic |     0.007 |     3306 |     63400 |            5.21 |
-|   Register     |    <0.001 |     1916 |    126800 |            1.51 |
+| Clocks         |     0.004 |        8 |       --- |             --- |
+| Slice Logic    |     0.007 |     6032 |       --- |             --- |
+|   LUT as Logic |     0.007 |     3332 |     63400 |            5.26 |
+|   Register     |    <0.001 |     1928 |    126800 |            1.52 |
 |   CARRY4       |    <0.001 |       61 |     15850 |            0.38 |
-|   F7/F8 Muxes  |    <0.001 |        9 |     63400 |            0.01 |
-|   Others       |     0.000 |      237 |       --- |             --- |
-| Signals        |     0.008 |     5281 |       --- |             --- |
-| Block RAM      |     0.004 |        8 |       135 |            5.93 |
+|   F7/F8 Muxes  |    <0.001 |        6 |     63400 |           <0.01 |
+|   Others       |     0.000 |      244 |       --- |             --- |
+| Signals        |     0.009 |     5322 |       --- |             --- |
+| Block RAM      |     0.011 |     88.5 |       135 |           65.56 |
 | PLL            |     0.098 |        1 |         6 |           16.67 |
-| DSPs           |    <0.001 |        4 |       240 |            1.67 |
-| I/O            |     0.001 |       38 |       210 |           18.10 |
-| Static Power   |     0.098 |          |           |                 |
-| Total          |     0.220 |          |           |                 |
+| DSPs           |    <0.001 |        5 |       240 |            2.08 |
+| I/O            |     0.003 |       39 |       210 |           18.57 |
+| Static Power   |     0.102 |          |           |                 |
+| Total          |     0.234 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -75,16 +75,16 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.047 |       0.031 |      0.015 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.057 |       0.039 |      0.017 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.068 |       0.049 |      0.018 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.005 |       0.001 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.001 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.003 |       0.001 |      0.002 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
@@ -94,17 +94,17 @@ Table of Contents
 1.3 Confidence Level
 --------------------
 
-+-----------------------------+------------+-------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
-| User Input Data             | Confidence | Details                                               | Action                                                                                                     |
-+-----------------------------+------------+-------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
-| Design implementation state | High       | Design is routed                                      |                                                                                                            |
-| Clock nodes activity        | High       | User specified more than 95% of clocks                |                                                                                                            |
-| I/O nodes activity          | Medium     | More than 5% of inputs are missing user specification | Provide missing input activity with simulation results or by editing the "By Resource Type -> I/Os" view   |
-| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes        | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
-| Device models               | High       | Device models are Production                          |                                                                                                            |
-|                             |            |                                                       |                                                                                                            |
-| Overall confidence level    | Medium     |                                                       |                                                                                                            |
-+-----------------------------+------------+-------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                                | Action                                                                                                     |
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                                       |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks                 |                                                                                                            |
+| I/O nodes activity          | Low        | More than 75% of inputs are missing user specification | Provide missing input activity with simulation results or by editing the "By Resource Type -> I/Os" view   |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes         | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                           |                                                                                                            |
+|                             |            |                                                        |                                                                                                            |
+| Overall confidence level    | Low        |                                                        |                                                                                                            |
++-----------------------------+------------+--------------------------------------------------------+------------------------------------------------------------------------------------------------------------+
 
 
 2. Settings
@@ -149,21 +149,23 @@ Table of Contents
 +--------------------+-----------+
 | Name               | Power (W) |
 +--------------------+-----------+
-| Wrapper            |     0.122 |
-|   CPU              |     0.014 |
-|     DX_IR          |     0.002 |
+| Wrapper            |     0.132 |
+|   CPU              |     0.015 |
+|     DX_IR          |     0.003 |
 |     FD_IR          |     0.004 |
-|       bits[30].dff |     0.003 |
-|     MW_IR          |     0.003 |
-|       bits[27].dff |     0.002 |
-|     XM_IR          |     0.002 |
-|       bits[28].dff |     0.002 |
+|       bits[26].dff |     0.001 |
+|       bits[30].dff |     0.002 |
+|     MW_IR          |     0.002 |
+|       bits[30].dff |     0.001 |
+|     XM_IR          |     0.003 |
+|       bits[29].dff |     0.002 |
 |   InstMem          |     0.002 |
 |   ProcMem          |     0.002 |
 |   RegisterFile     |     0.003 |
-|     genblk1[31].r  |     0.001 |
 |   pll              |     0.098 |
 |     inst           |     0.098 |
+|   vga              |     0.007 |
+|     ImageData      |     0.007 |
 +--------------------+-----------+
 
 
