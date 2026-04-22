@@ -1,12 +1,11 @@
-addi $sp, $0,  256  # RAM start
-addi $s0, $0,  0    # song pointer
+addi $sp, $0,  3072 # RAM scratch base (above song data)
 addi $s2, $0,  4096 # ms timer MMIO
 addi $s3, $0,  70   # 'F'
 addi $s4, $0,  80   # 'P'
 addi $s5, $0,  2    # N_PLUCK
 addi $s6, $0,  2    # N_FRET
 
-# wait until BTNC pressed, then capture start-time offset in $s7
+# wait until BTNC presse
 addi $t9, $0,  4097
 wait_btnc:
     lw   $t8, 0($t9)
@@ -14,6 +13,11 @@ wait_btnc:
     j    wait_btnc
 btnc_pressed:
     lw   $s7, 0($s2)
+
+# look up song start in offset table using selected (MMIO 4098)
+addi $t9, $0,  4098
+lw   $t8, 0($t9)
+lw   $s0, 0($t8)
 
 #set pluck memory to 0
 addi $t0, $0,  0

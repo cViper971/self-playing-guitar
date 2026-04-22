@@ -9,8 +9,10 @@ module VGAController(
 	output[3:0] VGA_B,  // Blue Signal Bits
 	input BTNC,
 	input BTNL,
-	input BTNR
+	input BTNR,
+	output [1:0] selected_out
 	);
+	assign selected_out = selected;
 
 	// VGA Timing Generation for a Standard VGA Screen
 	localparam 
