@@ -29,13 +29,13 @@ init_ps_body:
     bne  $t0, $s5, init_ps_body
 
 # init pluck servos to rest per-index
-# servo[0]=96, servo[1]=97, servo[2]=102, servo[3]=79
+# servo[0]=96, servo[1]=97, servo[2]=98, servo[3]=79
 addi $t4, $0,  4100
 addi $t2, $0,  96
 sw   $t2, 0($t4)
 addi $t2, $0,  97
 sw   $t2, 4($t4)
-addi $t2, $0,  102
+addi $t2, $0,  98
 sw   $t2, 8($t4)
 addi $t2, $0,  79
 sw   $t2, 12($t4)
@@ -76,9 +76,9 @@ addi $t2, $0,  97
 sw   $t2, 8($t6)
 addi $t2, $0,  59
 sw   $t2, 12($t6)
-addi $t2, $0,  102
+addi $t2, $0,  98
 sw   $t2, 16($t6)
-addi $t2, $0,  65
+addi $t2, $0,  69
 sw   $t2, 20($t6)
 addi $t2, $0,  79
 sw   $t2, 24($t6)
