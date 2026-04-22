@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1776832754">
+<GenRun Id="impl_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1776816093">
   <File Type="ROUTE-PWR" Name="Wrapper_power_routed.rpt"/>
   <File Type="PA-TCL" Name="Wrapper.tcl"/>
-  <File Type="ROUTE-PWR-SUM" Name="Wrapper_power_summary_routed.pb"/>
-  <File Type="REPORTS-TCL" Name="Wrapper_reports.tcl"/>
-  <File Type="OPT-RQA-PB" Name="Wrapper_rqa_opted.pb"/>
   <File Type="BITSTR-MMI" Name="Wrapper.mmi"/>
   <File Type="OPT-METHODOLOGY-DRC" Name="Wrapper_methodology_drc_opted.rpt"/>
   <File Type="INIT-TIMING" Name="Wrapper_timing_summary_init.rpt"/>
+  <File Type="ROUTE-PWR-SUM" Name="Wrapper_power_summary_routed.pb"/>
+  <File Type="REPORTS-TCL" Name="Wrapper_reports.tcl"/>
   <File Type="OPT-TIMING" Name="Wrapper_timing_summary_opted.rpt"/>
   <File Type="OPT-DCP" Name="Wrapper_opt.dcp"/>
   <File Type="OPT-DRC" Name="Wrapper_drc_opted.rpt"/>
@@ -25,8 +24,6 @@
   <File Type="PLACE-PRE-SIMILARITY" Name="Wrapper_incremental_reuse_pre_placed.rpt"/>
   <File Type="BG-BIN" Name="Wrapper.bin"/>
   <File Type="PLACE-TIMING" Name="Wrapper_timing_summary_placed.rpt"/>
-  <File Type="ROUTE-PWR-RPX" Name="Wrapper_power_routed.rpx"/>
-  <File Type="PLACE-RQA-PB" Name="Wrapper_rqa_placed.pb"/>
   <File Type="POSTPLACE-PWROPT-DCP" Name="Wrapper_postplace_pwropt.dcp"/>
   <File Type="BITSTR-MSK" Name="Wrapper.msk"/>
   <File Type="POSTPLACE-PWROPT-TIMING" Name="Wrapper_timing_summary_postplace_pwropted.rpt"/>
@@ -43,7 +40,7 @@
   <File Type="ROUTE-METHODOLOGY-DRC" Name="Wrapper_methodology_drc_routed.rpt"/>
   <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="Wrapper_methodology_drc_routed.rpx"/>
   <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="Wrapper_methodology_drc_routed.pb"/>
-  <File Type="ROUTE-RQS-PB" Name="Wrapper_rqs_routed.pb"/>
+  <File Type="ROUTE-PWR-RPX" Name="Wrapper_power_routed.rpx"/>
   <File Type="ROUTE-STATUS" Name="Wrapper_route_status.rpt"/>
   <File Type="ROUTE-STATUS-PB" Name="Wrapper_route_status.pb"/>
   <File Type="ROUTE-TIMINGSUMMARY" Name="Wrapper_timing_summary_routed.rpt"/>
@@ -66,8 +63,6 @@
   <File Type="BITSTR-NKY" Name="Wrapper.nky"/>
   <File Type="BITSTR-BMM" Name="Wrapper_bd.bmm"/>
   <File Type="PDI-FILE" Name="Wrapper.pdi"/>
-  <File Type="BOOT-PDI-FILE" Name="Wrapper_boot.pdi"/>
-  <File Type="PL-PDI-FILE" Name="Wrapper_pld.pdi"/>
   <File Type="RCFI_FILE" Name="Wrapper.rcfi"/>
   <File Type="CFI_FILE" Name="Wrapper.cfi"/>
   <File Type="RNPI_FILE" Name="Wrapper.rnpi"/>
@@ -80,10 +75,6 @@
   <File Type="BG-DRC" Name="Wrapper.drc"/>
   <File Type="RDI-RDI" Name="Wrapper.vdi"/>
   <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
-  <File Type="ROUTE-RQS" Name="Wrapper_routed.rqs"/>
-  <File Type="POSTROUTE-PHYSOPT-RQS" Name="Wrapper_postroute_physopted.rqs"/>
-  <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/imports/lab9_kit/PWMSerializer.v">
@@ -352,7 +343,7 @@
       <Option Name="TopModule" Val="Wrapper"/>
     </Config>
   </FileSet>
-  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
     <Filter Type="Constrs"/>
     <File Path="$PSRCDIR/constrs_1/imports/Downloads/Nexys-A7-100T-Master.xdc">
       <FileInfo>
@@ -366,7 +357,7 @@
       <Option Name="ConstrsType" Val="XDC"/>
     </Config>
   </FileSet>
-  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1">
     <Filter Type="Utils"/>
     <Config>
       <Option Name="TopAutoSet" Val="TRUE"/>
