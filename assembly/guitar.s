@@ -28,17 +28,38 @@ init_ps_body:
     addi $t0, $t0, 1
     bne  $t0, $s5, init_ps_body
 
-#set all motors to 52 (might need to change)
+# init pluck servos to 52 (rest placeholder)
 addi $t0, $0,  0
-add  $t1, $s5, $s6
 addi $t2, $0,  52
-init_sv_body:
+init_pluck_sv:
     sll  $t3, $t0, 2
     addi $t4, $0,  4100
     add  $t4, $t4, $t3
     sw   $t2, 0($t4)
     addi $t0, $t0, 1
-    bne  $t0, $t1, init_sv_body
+    bne  $t0, $s5, init_pluck_sv
+
+# init fret servos to off position per-index
+#   LSB(i)=0 (frets 1/3/5): off = 90 deg = 102
+#   LSB(i)=1 (frets 2/4):   off = 0  deg = 77
+sll  $t6, $s5, 2
+addi $t0, $0,  0
+addi $t7, $0,  1
+init_fret_sv:
+    sll  $t3, $t0, 2
+    addi $t4, $0,  4100
+    add  $t4, $t4, $t6
+    add  $t4, $t4, $t3          # &fret_servo[i]
+    and  $t9, $t0, $t7          # LSB(i)
+    bne  $t9, $0,  init_fret_zero
+    addi $t2, $0,  102
+    j    init_fret_store
+init_fret_zero:
+    addi $t2, $0,  77
+init_fret_store:
+    sw   $t2, 0($t4)
+    addi $t0, $t0, 1
+    bne  $t0, $s6, init_fret_sv
 
 #main parse branching
 read_note:
@@ -119,12 +140,14 @@ f_write_body:
     add  $t4, $t8, $t3          # &fret_input[i]
     lw   $t2, 0($t4)
     add  $t5, $t6, $t3          # &fret_servo[i]
-    bne  $t2, $0,  f_hi
-    addi $t1, $0,  52
+    addi $t7, $0,  1
+    and  $t9, $t0, $t7          # LSB(i): 0 for frets 1/3/5, 1 for frets 2/4
+    bne  $t9, $t2, f_zero_deg   # LSB != input -> 0 deg
+    addi $t1, $0,  102          # LSB == input -> 90 deg
     sw   $t1, 0($t5)
     j    f_next
-f_hi:
-    addi $t1, $0,  101
+f_zero_deg:
+    addi $t1, $0,  77
     sw   $t1, 0($t5)
 f_next:
     addi $t0, $t0, 1
