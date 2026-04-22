@@ -28,16 +28,16 @@ init_ps_body:
     addi $t0, $t0, 1
     bne  $t0, $s5, init_ps_body
 
-# init pluck servos to 52 (rest placeholder)
-addi $t0, $0,  0
-addi $t2, $0,  52
-init_pluck_sv:
-    sll  $t3, $t0, 2
-    addi $t4, $0,  4100
-    add  $t4, $t4, $t3
-    sw   $t2, 0($t4)
-    addi $t0, $t0, 1
-    bne  $t0, $s5, init_pluck_sv
+# init pluck servos to rest per-index
+# servo[0]=99, servo[1]=99, servo[2]=105, servo[3]=73
+addi $t4, $0,  4100
+addi $t2, $0,  99
+sw   $t2, 0($t4)
+sw   $t2, 4($t4)
+addi $t2, $0,  105
+sw   $t2, 8($t4)
+addi $t2, $0,  73
+sw   $t2, 12($t4)
 
 # init fret servos to off position per-index
 #   LSB(i)=0 (frets 1/3/5): off = 77
@@ -60,6 +60,29 @@ init_fret_store:
     sw   $t2, 0($t4)
     addi $t0, $t0, 1
     bne  $t0, $s6, init_fret_sv
+
+# init pluck duty LUT (interleaved rest/plucked per index)
+# LUT[i][0] = rest, LUT[i][1] = plucked
+# base = $sp + 4*(N_PLUCK + N_FRET)
+add  $t6, $s5, $s6
+sll  $t6, $t6, 2
+add  $t6, $sp, $t6
+addi $t2, $0,  99
+sw   $t2, 0($t6)
+addi $t2, $0,  59
+sw   $t2, 4($t6)
+addi $t2, $0,  99
+sw   $t2, 8($t6)
+addi $t2, $0,  59
+sw   $t2, 12($t6)
+addi $t2, $0,  105
+sw   $t2, 16($t6)
+addi $t2, $0,  65
+sw   $t2, 20($t6)
+addi $t2, $0,  73
+sw   $t2, 24($t6)
+addi $t2, $0,  42
+sw   $t2, 28($t6)
 
 #main parse branching
 read_note:
@@ -96,12 +119,16 @@ handle_P:
 
     addi $t4, $0,  4100
     add  $t4, $t4, $t1          # &pluck_servo[idx]
-    bne  $t3, $0,  p_high
-    addi $t5, $0,  52
-    sw   $t5, 0($t4)
-    j    read_note
-p_high:
-    addi $t5, $0,  101
+
+    # LUT[idx][state]: offset = idx*8 + state*4
+    sll  $t6, $t0, 3
+    sll  $t7, $t3, 2
+    add  $t6, $t6, $t7
+    add  $t7, $s5, $s6
+    sll  $t7, $t7, 2
+    add  $t7, $sp, $t7
+    add  $t7, $t7, $t6          # &LUT[idx][state]
+    lw   $t5, 0($t7)
     sw   $t5, 0($t4)
     j    read_note
 
