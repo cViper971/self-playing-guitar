@@ -64,7 +64,9 @@ module Wrapper (
     
     localparam n_servos  = 4;
 
-    assign memDataOut = (memAddr == 32'd4096) ? ms_counter : ram_dataOut;
+    assign memDataOut = (memAddr == 32'd4096) ? ms_counter :
+                        (memAddr == 32'd4097) ? {31'b0, BTNC}  :
+                                                ram_dataOut;
 
     clk_wiz_0 pll (.clk_out1(clock),.reset(reset),.locked(),.clk_in1(clk_100mhz));
 

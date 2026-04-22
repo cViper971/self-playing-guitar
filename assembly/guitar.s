@@ -6,6 +6,15 @@ addi $s4, $0,  80   # 'P'
 addi $s5, $0,  2    # N_PLUCK
 addi $s6, $0,  2    # N_FRET
 
+# wait until BTNC pressed, then capture start-time offset in $s7
+addi $t9, $0,  4097
+wait_btnc:
+    lw   $t8, 0($t9)
+    bne  $t8, $0,  btnc_pressed
+    j    wait_btnc
+btnc_pressed:
+    lw   $s7, 0($s2)
+
 #set pluck memory to 0
 addi $t0, $0,  0
 init_ps_body:
@@ -144,6 +153,8 @@ pt_done:
     jr   $ra
 
 wait_until:
+    add  $t6, $a0, $s7
+wait_until_loop:
     lw   $t7, 0($s2)
-    blt  $t7, $a0, wait_until
+    blt  $t7, $t6, wait_until_loop
     jr   $ra
