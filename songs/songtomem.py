@@ -3,9 +3,29 @@ from pathlib import Path
 NUM_SONGS = 3
 SONG_FILES = [Path(f"songs/song{i}.txt") for i in range(NUM_SONGS)]
 
+# Song format: first line `BPM N`, then events `<type> <arg> <delta_ticks>`
+# where 1 tick = sixteenth note (4 ticks = quarter). Python keeps a running ms
+# total and emits absolute-ms events for the assembly to parse.
+def convert(text):
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    if not lines:
+        return ""
+    header = lines[0].split()
+    assert header[0] == "BPM", f"expected BPM header, got: {lines[0]!r}"
+    bpm = int(header[1])
+    ticks = 0
+    out = []
+    for line in lines[1:]:
+        ev, arg, delta = line.split()
+        ticks += int(delta)
+        ms = round(ticks * 15000 / bpm)
+        out.append(f"{ev} {arg} {ms}")
+    return "\n".join(out) + "\n"
+
 texts = []
 for p in SONG_FILES:
-    texts.append(p.read_text() if p.exists() else "")
+    raw = p.read_text() if p.exists() else ""
+    texts.append(convert(raw))
 
 header_size = NUM_SONGS
 offsets = []
